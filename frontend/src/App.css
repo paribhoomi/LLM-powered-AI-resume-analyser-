@@ -1,0 +1,572 @@
+/* ===================================================
+   GROQ RESUME ANALYZER — Professional Design System
+   Aesthetic: High-performance editorial / dark utility
+   =================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap');
+
+/* ── Design Tokens ─────────────────────────────── */
+:root {
+  --bg:           #0c0d0f;
+  --surface:      #131417;
+  --surface-2:    #1b1d22;
+  --border:       #25272e;
+  --border-light: #2f3138;
+
+  --orange:       #f26419;
+  --orange-dim:   #c14d0e;
+  --orange-glow:  rgba(242, 100, 25, 0.18);
+  --orange-subtle:rgba(242, 100, 25, 0.07);
+
+  --green:        #3dd68c;
+  --green-subtle: rgba(61, 214, 140, 0.07);
+  --green-border: rgba(61, 214, 140, 0.18);
+
+  --red:          #f25757;
+  --red-subtle:   rgba(242, 87, 87, 0.07);
+  --red-border:   rgba(242, 87, 87, 0.18);
+
+  --blue:         #5b9cf6;
+  --blue-subtle:  rgba(91, 156, 246, 0.07);
+  --blue-border:  rgba(91, 156, 246, 0.18);
+
+  --text-primary:   #eef0f4;
+  --text-secondary: #7c8393;
+  --text-muted:     #4a4f5c;
+
+  --font-display: 'Syne', sans-serif;
+  --font-body:    'DM Sans', sans-serif;
+
+  --radius-sm:  6px;
+  --radius-md:  12px;
+  --radius-lg:  18px;
+  --radius-xl:  24px;
+
+  --transition: 180ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Reset & Base ──────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+/* Subtle grain overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.4;
+}
+
+/* ── Page Layout ───────────────────────────────── */
+.min-h-screen {
+  min-height: 100vh;
+  background: var(--bg);
+  padding: 48px 20px 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.max-w-4xl {
+  width: 100%;
+  max-width: 860px;
+  background: var(--surface);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border);
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.03),
+    0 24px 80px rgba(0,0,0,0.55),
+    0 8px 24px rgba(0,0,0,0.35);
+  overflow: hidden;
+}
+
+/* ── Header ────────────────────────────────────── */
+.bg-gradient-to-r {
+  background: linear-gradient(135deg, #1a0f07 0%, #1e1108 40%, #160d07 100%) !important;
+  border-bottom: 1px solid var(--border);
+  padding: 48px 40px 40px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Header ambient glow */
+.bg-gradient-to-r::before {
+  content: '';
+  position: absolute;
+  top: -60px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 400px;
+  height: 200px;
+  background: radial-gradient(ellipse, rgba(242, 100, 25, 0.22) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* Header decorative line */
+.bg-gradient-to-r::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--orange), transparent);
+  opacity: 0.35;
+}
+
+.bg-gradient-to-r h1 {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  position: relative;
+}
+
+.bg-gradient-to-r p {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 300;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-top: 8px;
+  opacity: 0.85;
+  position: relative;
+}
+
+/* ── Content Area ──────────────────────────────── */
+.p-8 {
+  padding: 36px 40px 44px;
+}
+
+.space-y-6 > * + * { margin-top: 24px; }
+.space-y-4 > * + * { margin-top: 16px; }
+.space-y-2 > * + * { margin-top: 8px;  }
+
+/* ── Input Grid ────────────────────────────────── */
+.grid { display: grid; }
+.grid-cols-1 { grid-template-columns: 1fr; }
+
+@media (min-width: 768px) {
+  .md\:grid-cols-2 { grid-template-columns: 1fr 1fr; }
+  .md\:flex-row    { flex-direction: row; }
+}
+
+.gap-6 { gap: 24px; }
+.gap-4 { gap: 16px; }
+.gap-8 { gap: 32px; }
+.gap-2 { gap: 8px; }
+
+/* ── Labels ────────────────────────────────────── */
+label {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+/* ── File Input ────────────────────────────────── */
+.relative.group input[type="file"] {
+  width: 100%;
+  padding: 20px 16px;
+  background: var(--surface-2);
+  border: 1.5px dashed var(--border-light);
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition:
+    border-color var(--transition),
+    background var(--transition),
+    box-shadow var(--transition);
+  outline: none;
+  appearance: none;
+}
+
+.relative.group input[type="file"]:hover,
+.relative.group:hover input[type="file"] {
+  border-color: var(--orange);
+  background: var(--orange-subtle);
+  box-shadow: 0 0 0 4px var(--orange-glow);
+}
+
+/* File ready indicator */
+.text-xs.text-orange-600 {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--orange) !important;
+  letter-spacing: 0.03em;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.55; }
+}
+
+/* ── Textarea ──────────────────────────────────── */
+textarea {
+  width: 100%;
+  padding: 16px;
+  background: var(--surface-2);
+  border: 1.5px solid var(--border-light);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 300;
+  line-height: 1.7;
+  resize: none;
+  outline: none;
+  transition:
+    border-color var(--transition),
+    background var(--transition),
+    box-shadow var(--transition);
+}
+
+textarea::placeholder { color: var(--text-muted); }
+
+textarea:focus {
+  border-color: var(--orange);
+  background: var(--orange-subtle);
+  box-shadow: 0 0 0 4px var(--orange-glow);
+}
+
+/* ── Error Banner ──────────────────────────────── */
+.p-4.bg-red-50 {
+  padding: 14px 18px;
+  background: var(--red-subtle) !important;
+  border: none !important;
+  border-left: 3px solid var(--red) !important;
+  border-radius: var(--radius-sm);
+  color: var(--red) !important;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 400;
+  font-style: normal !important;
+}
+
+/* ── Analyze Button ────────────────────────────── */
+button.w-full {
+  width: 100%;
+  padding: 16px 24px;
+  background: var(--orange);
+  border: none;
+  border-radius: var(--radius-md);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition:
+    background var(--transition),
+    transform var(--transition),
+    box-shadow var(--transition);
+  box-shadow:
+    0 4px 20px rgba(242, 100, 25, 0.35),
+    inset 0 1px 0 rgba(255,255,255,0.1);
+}
+
+button.w-full::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255,255,255,0.08) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+button.w-full:not(:disabled):hover {
+  background: var(--orange-dim);
+  box-shadow:
+    0 6px 28px rgba(242, 100, 25, 0.45),
+    inset 0 1px 0 rgba(255,255,255,0.1);
+  transform: translateY(-1px);
+}
+
+button.w-full:not(:disabled):active {
+  transform: scale(0.985) translateY(0);
+  box-shadow: 0 2px 10px rgba(242, 100, 25, 0.3);
+}
+
+button.w-full:disabled,
+button.w-full.bg-slate-400 {
+  background: var(--surface-2) !important;
+  box-shadow: none;
+  cursor: wait;
+  color: var(--text-muted) !important;
+}
+
+/* Spinner */
+.animate-spin {
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Results Section ───────────────────────────── */
+.mt-8.space-y-6 {
+  margin-top: 36px;
+  animation: revealUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes revealUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Score Card */
+.flex.flex-col.md\:flex-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  background: var(--surface-2) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  position: relative;
+  overflow: hidden;
+}
+
+.flex.flex-col.md\:flex-row::before {
+  content: '';
+  position: absolute;
+  top: -40px;
+  left: -40px;
+  width: 180px;
+  height: 180px;
+  background: radial-gradient(circle, var(--orange-glow), transparent 70%);
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .flex.flex-col.md\:flex-row {
+    flex-direction: row;
+  }
+}
+
+/* Score Ring */
+.relative.w-32.h-32 {
+  width: 120px;
+  height: 120px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface) !important;
+  border: 6px solid var(--orange) !important;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 1px var(--border),
+    0 0 30px var(--orange-glow),
+    inset 0 0 20px rgba(0,0,0,0.3);
+}
+
+.relative.w-32.h-32 span {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--orange) !important;
+  line-height: 1;
+}
+
+/* Score Copy */
+.flex.flex-col.md\:flex-row h2 {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-primary) !important;
+  font-style: normal !important;
+}
+
+.flex.flex-col.md\:flex-row p {
+  color: var(--text-secondary) !important;
+  font-size: 0.82rem;
+  font-weight: 300;
+  margin-top: 6px;
+}
+
+/* ── Result Cards ──────────────────────────────── */
+.p-5.border-2.rounded-2xl {
+  padding: 20px;
+  border-radius: var(--radius-md);
+  border-width: 1px !important;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.p-5.border-2.rounded-2xl:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+}
+
+/* Green - Matched Skills */
+.bg-emerald-50 {
+  background: var(--green-subtle) !important;
+  border-color: var(--green-border) !important;
+}
+
+.bg-emerald-50 h3 { color: var(--green) !important; }
+.bg-emerald-50 li { color: var(--text-primary) !important; }
+.bg-emerald-50 span { color: var(--green) !important; }
+
+/* Red - Missing Skills */
+.bg-rose-50 {
+  background: var(--red-subtle) !important;
+  border-color: var(--red-border) !important;
+}
+
+.bg-rose-50 h3 { color: var(--red) !important; }
+.bg-rose-50 li { color: var(--text-primary) !important; }
+.bg-rose-50 span { color: var(--red) !important; }
+
+/* Orange - Strengths */
+.bg-orange-50 {
+  background: var(--orange-subtle) !important;
+  border-color: rgba(242, 100, 25, 0.22) !important;
+}
+
+.bg-orange-50 h3 { color: var(--orange) !important; }
+.bg-orange-50 li { color: var(--text-primary) !important; }
+.bg-orange-50 span { color: var(--orange) !important; }
+
+/* Slate - Next Steps */
+.bg-slate-50 {
+  background: var(--blue-subtle) !important;
+  border-color: var(--blue-border) !important;
+}
+
+.bg-slate-50 h3 { color: var(--blue) !important; }
+.bg-slate-50 li { color: var(--text-primary) !important; }
+.bg-slate-50 span { color: var(--blue) !important; }
+
+/* Card headings */
+.p-5.border-2.rounded-2xl h3 {
+  font-family: var(--font-display);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+  opacity: 1 !important;
+}
+
+/* Card list items */
+.p-5.border-2.rounded-2xl ul {
+  list-style: none;
+}
+
+.p-5.border-2.rounded-2xl li {
+  font-size: 0.82rem;
+  font-weight: 400;
+  line-height: 1.55;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.p-5.border-2.rounded-2xl li span {
+  opacity: 0.4;
+  margin-top: 2px;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+/* ── Optimized Bullets Panel ───────────────────── */
+.p-6.bg-slate-900 {
+  background: #0a0b0e !important;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.02), inset 0 1px 0 rgba(255,255,255,0.03);
+  padding: 28px;
+}
+
+.p-6.bg-slate-900 h3 {
+  font-family: var(--font-display);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--orange) !important;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.p-6.bg-slate-900 ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.p-6.bg-slate-900 li {
+  color: #b0b8c8 !important;
+  font-size: 0.83rem;
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.7;
+  border-left: 2px solid var(--orange);
+  padding: 6px 0 6px 16px;
+}
+
+/* ── Utilities ─────────────────────────────────── */
+.items-center     { align-items: center; }
+.items-start      { align-items: flex-start; }
+.justify-center   { justify-content: center; }
+.flex             { display: flex; }
+.flex-col         { flex-direction: column; }
+.shrink-0         { flex-shrink: 0; }
+.w-full           { width: 100%; }
+.overflow-hidden  { overflow: hidden; }
+.rounded-2xl      { border-radius: var(--radius-lg); }
+.shadow-xl        { /* handled inline */ }
+
+/* ── Scrollbar ─────────────────────────────────── */
+::-webkit-scrollbar       { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border-light); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+/* ── Selection ─────────────────────────────────── */
+::selection {
+  background: var(--orange-glow);
+  color: var(--text-primary);
+}
